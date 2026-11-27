@@ -235,9 +235,6 @@ section{padding:128px 0}
 .vhod figcaption{font-size:12px;line-height:16px;color:var(--dim);margin-top:12px}
 .map{position:relative;margin-top:96px;height:440px;border-radius:24px;overflow:hidden;background:var(--bg3)}
 .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(1) invert(.92) contrast(.9)}
-.map-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center}
-.map-ph p{font-size:12px;line-height:16px;color:var(--dim);max-width:340px}
-.map-ph a{text-decoration:underline}
 
 /* ===== подвал с огромным словом ===== */
 footer{position:relative;z-index:1;background:var(--bg2);padding:64px 0 48px;overflow:hidden;color:var(--mute);font-size:14px;line-height:20px}
@@ -252,6 +249,19 @@ footer a:hover{color:var(--ink)}
 .age{border:1px solid var(--dim);padding:0 4px}
 
 .dock{display:none}
+
+/* согласие на cookie */
+.ck{position:fixed;left:24px;bottom:24px;z-index:90;width:min(480px,calc(100% - 48px));background:#181818;border:1px solid var(--line);border-radius:24px;padding:24px;
+  transform:translateY(calc(100% + 48px));transition:transform .8s var(--ease)}
+.ck.on{transform:none}
+.ck p{font-size:14px;line-height:20px;color:#cfcbc1;margin-bottom:16px}
+.ck p a{color:var(--ink);text-decoration:underline}
+.ck-b{display:flex;flex-wrap:wrap;gap:8px}
+.ck .btn{min-height:48px;padding:12px 24px;font-size:14px}
+.ck-link{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0;transition:color .4s}
+.ck-link:hover{color:var(--ink)}
+.legal a{text-decoration:underline}
+@media(max-width:700px){.ck{left:8px;bottom:8px;width:calc(100% - 16px);padding:20px}.ck .btn{flex:1}}
 
 /* экран загрузки */
 .loader{display:none}
@@ -590,11 +600,8 @@ footer a:hover{color:var(--ink)}
           <figcaption>Вход с улицы, крыльцо с вывеской Freedom</figcaption>
         </figure>
       </div>
-      <div class="map rv" id="map" data-src="https://yandex.ru/map-widget/v1/?ll=37.648726%2C54.201060&amp;z=16&amp;pt=37.648726%2C54.201060%2Cpm2blm">
-        <div class="map-ph">
-          <button class="btn btn-line" type="button" id="mapBtn"><span class="roll"><span data-t="Показать карту">Показать карту</span></span></button>
-          <p>Карта загружается с серверов Яндекса только после нажатия. Яндекс может использовать cookie по своей <a href="https://yandex.ru/legal/confidential/" target="_blank" rel="noopener">политике</a>.</p>
-        </div>
+      <div class="map rv" id="map">
+        <iframe data-src="https://yandex.ru/map-widget/v1/?ll=37.648726%2C54.201060&amp;z=16&amp;pt=37.648726%2C54.201060%2Cpm2blm" title="Карта: Тула, ул. Кирова, 25" allowfullscreen></iframe>
       </div>
     </div>
   </section>
@@ -607,10 +614,21 @@ footer a:hover{color:var(--ink)}
     <span>Тула, ул. Кирова, 25</span>
     <a href="https://vk.ru/id803738120" target="_blank" rel="noopener">ВКонтакте</a>
     <a href="politika.html">Политика конфиденциальности</a>
+    <a href="soglashenie.html">Пользовательское соглашение</a>
+    <a href="cookie.html">Политика cookie</a>
+    <button class="ck-link" type="button" id="ckOpen">Настройки cookie</button>
     <p class="legal demo-note"><mark>Демо-версия сайта для барбершопа Freedom. Цены и фото из открытых источников (YClients, Яндекс Карты, ВК).</mark></p>
-    <p class="legal">Исполнитель услуг: <mark>ИП Фамилия Имя Отчество</mark>, ИНН <mark>000000000000</mark>, ОГРНИП <mark>000000000000000</mark>. Адрес: 300001, г. Тула, ул. Кирова, 25. Онлайн запись работает на платформе YClients. Сайт не использует cookie и счётчики посещаемости. <span class="age">0+</span></p>
+    <p class="legal">Исполнитель услуг: <mark>ИП Фамилия Имя Отчество</mark>, ИНН <mark>000000000000</mark>, ОГРНИП <mark>000000000000000</mark>. Адрес: 300001, г. Тула, ул. Кирова, 25. Онлайн запись работает на платформе YClients. Сайт использует cookie и Яндекс Метрику только с вашего согласия, подробнее в <a href="cookie.html">политике cookie</a>. <span class="age">0+</span></p>
   </div>
 </footer>
+
+<div class="ck" id="ck" role="region" aria-label="Согласие на cookie" hidden>
+  <p>Мы используем cookie и сервис Яндекс Метрика, чтобы считать посещения и делать сайт удобнее. Нажимая «Принять», вы соглашаетесь с <a href="cookie.html">политикой cookie</a> и <a href="politika.html">обработкой данных</a>.</p>
+  <div class="ck-b">
+    <button class="btn btn-main" type="button" id="ckAll">Принять</button>
+    <button class="btn btn-line" type="button" id="ckNo">Только необходимые</button>
+  </div>
+</div>
 
 <div class="dock" id="dock">
   <a class="btn btn-main" href="https://n894078.yclients.com/?utm_source=site&amp;utm_medium=dock" target="_blank" rel="noopener">Записаться онлайн</a>
@@ -733,9 +751,27 @@ setTimeout(leave,5000); // жёсткий предел: дольше 5 секу�
 
 // пометки с датой окончания убираются сами
 $$('[data-until]').forEach(el=>{if(new Date()>new Date(el.dataset.until+'T00:00:00+03:00'))el.remove()});
-// карта по клику
-const map=$('#map');
-$('#mapBtn').addEventListener('click',()=>{const f=document.createElement('iframe');f.src=map.dataset.src;f.title='Карта: Тула, Кирова 25';map.replaceChildren(f)});
+// карта открыта сразу: грузим после основной страницы, чтобы не тормозить первый экран
+const mf=$('#map iframe');let mOn=0;const mGo=()=>{if(mOn++)return;mf.src=mf.dataset.src};
+if(document.readyState==='complete')mGo();else addEventListener('load',mGo);setTimeout(mGo,3000);
+// cookie: Метрика включается только после согласия
+const CK='freedom-cookie',ck=$('#ck');
+const metrika=()=>{if(window.ym)return;
+  (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
+  for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r)return}
+  k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+  (window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');
+  ym(114729611,'init',{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});
+};
+let saved=null;try{saved=localStorage.getItem(CK)}catch(e){}
+if(saved==='all')metrika();
+const ckShow=()=>{ck.hidden=false;requestAnimationFrame(()=>ck.classList.add('on'))};
+const ckSet=v=>{try{localStorage.setItem(CK,v)}catch(e){}ck.classList.remove('on');setTimeout(()=>ck.hidden=true,600);
+  if(v==='all')metrika();else if(window.ym){location.reload()}};
+if(!saved)setTimeout(ckShow,1500);
+$('#ckAll').addEventListener('click',()=>ckSet('all'));
+$('#ckNo').addEventListener('click',()=>ckSet('need'));
+$('#ckOpen').addEventListener('click',ckShow);
 })();
 </script>
 </body>
